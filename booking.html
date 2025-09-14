@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Key Hotel – Booking</title>
+  <!-- Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root{
+      --bg: #0e1116;
+      --white: #ffffff;
+      --muted: #e9eef6;
+      --green: #23c552;
+      --red: #ff4d4f;
+      --glass: rgba(255,255,255,.12);
+      --glass-border: rgba(255,255,255,.35);
+      --accent: #d4af37; /* Golden */
+    }
+
+    * 
+    { 
+      box-sizing:border-box
+    }
+    body {
+      margin:0;
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      color:var(--white);
+      background: #000;
+      background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65)),
+        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover; 
+      background-position:center; 
+      background-attachment: fixed;
+      display:grid;
+      place-items:center;
+      padding:40px 16px;
+    }
+
+    .wrapper {  
+      width:min(920px,100%);
+       }
+
+    .brand { 
+      display:flex;
+      align-items:center;
+      gap:16px;
+      justify-content:center;
+      margin-bottom:10px;
+       }
+    .brand .logo { 
+     width:56px;
+     height:56px;
+     border-radius:16px;
+     display:grid;
+     place-items:center;
+     font-size:26px;
+     color:#1b1b1b;
+     background:linear-gradient(135deg,#fceabb,#f8b500);
+     box-shadow:0 10px 30px rgba(0,0,0,.35); 
+   }
+    .brand h1 { 
+      margin:0;
+      font-size:clamp(22px,3.2vw,34px);
+    }
+    .brand .sub {
+      text-align:center; 
+      margin-top:2px; 
+      color:#dcdcdc; 
+      font-weight:300; 
+    }
+
+    .auth { 
+      text-align:center;
+      margin:8px 0 24px 0;
+    }
+    .auth a 
+    { 
+      color:var(--accent); 
+      text-decoration:none; 
+      font-weight:600; 
+    }
+
+    .card { 
+      backdrop-filter:blur(10px);
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:24px;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+      padding:22px; 
+    }
+
+    form { 
+      display:grid;
+      grid-template-columns:1fr 1fr;gap:18px 22px;
+      }
+
+    .full { 
+      grid-column:1/-1;
+    }
+
+    label { 
+      font-size:14px;
+      color:#f0f0f0;
+      opacity:.9;
+      display:block;
+      margin-bottom:6px; 
+    }
+    input,select,textarea {
+      width:100%;
+      background:transparent;
+      color:var(--white);
+      border:none;
+      outline:none;
+      padding:10px 0;
+      font-size:15px;
+      border-bottom:2px solid rgba(255,255,255,.35);
+      transition:border-color .25s ease,
+      box-shadow .25s ease;
+    }
+    textarea { 
+      min-height:110px;
+      resize:vertical; 
+    }
+
+    .field { 
+      position:relative; 
+    }
+    .msg { 
+      position:absolute;
+      left:0;
+      bottom:-18px;
+      font-size:12px;
+      line-height:1; 
+    }
+
+    .ok input,.ok select,.ok textarea { 
+      border-bottom-color:var(--green); 
+    }
+    .err input,.err select,.err textarea {  
+      border-bottom-color:var(--red); 
+    }
+    .ok .msg { 
+      color:var(--green); 
+    }
+    .err .msg { 
+      color:var(--red); 
+    }
+
+    .actions { 
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-top:4px; 
+    }
+    .btn { 
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:.3px;
+      padding:12px 22px;
+      border-radius:14px;
+      width:100%;
+      background:linear-gradient(135deg,#2bd96b,#0fb95a);
+      color:#0b1c11;
+      box-shadow:0 10px 25px rgba(25,201,102,.35); 
+    }
+
+    @media (max-width:720px){ 
+      form { 
+        grid-template-columns:1fr;
+      } 
+    }
+  </style>
+</head>
+<body>
+  
+  
+  <div class="wrapper">
+    <div class="brand">
+      <div class="logo"><i class="fa-solid fa-key"></i></div>
+      <div>
+        <h1>Golden Key Hotel</h1>
+        <div class="sub">Experience something new every moment</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label for="firstName">First Name (3–15 letters)</label>
+          <input id="firstName" name="firstName" type="text" maxlength="15">
+          <div class="msg" id="firstNameMsg"></div>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name (1–7 letters)</label>
+          <input id="lastName" name="lastName" type="text" maxlength="7">
+          <div class="msg" id="lastNameMsg"></div>
+        </div>
+
+        <div class="field full">
+          <label for="email">E‑mail (must contain @)</label>
+          <input id="email" name="email" type="email" placeholder="ex: myname@example.com">
+          <div class="msg" id="emailMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="room">Room Type</label>
+          <select id="room" name="room">
+            <option value="">Please Select</option>
+            <option>Standard</option>
+            <option>Deluxe</option>
+            <option>Suite</option>
+          </select>
+          <div class="msg" id="roomMsg"></div>
+        </div>
+        <div class="field">
+          <label for="guests">Number of Guests</label>
+          <input id="guests" name="guests" type="number" min="1" max="12">
+          <div class="msg" id="guestsMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="arrivalDate">Arrival Date</label>
+          <input id="arrivalDate" name="arrivalDate" type="date">
+          <div class="msg" id="arrivalDateMsg"></div>
+        </div>
+        <div class="field">
+          <label for="arrivalTime">Arrival Time</label>
+          <input id="arrivalTime" name="arrivalTime" type="time">
+          <div class="msg" id="arrivalTimeMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="departDate">Departure Date</label>
+          <input id="departDate" name="departDate" type="date">
+          <div class="msg" id="departDateMsg"></div>
+        </div>
+
+        <div class="field">
+          <label>Free Pickup?</label>
+          <div>
+            <label><input type="radio" name="pickup" value="yes"> Yes, please</label>
+            <label><input type="radio" name="pickup" value="no"> No, I'll make my way</label>
+          </div>
+          <div class="msg" id="pickupMsg"></div>
+        </div>
+
+        <div class="field full">
+          <label for="requests">Special Requests</label>
+          <textarea id="requests" name="requests"></textarea>
+          <div class="msg" id="requestsMsg"></div>
+        </div>
+
+        <div class="actions full">
+          <button type="submit" class="btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const isLettersOnly = (s) => /^[A-Za-z ]+$/.test(s);
+    const fieldState = (el, ok, message="") => {
+      const wrapper = el.closest('.field');
+      const msgEl = wrapper.querySelector('.msg');
+      wrapper.classList.remove('ok','err');
+      if(ok){ wrapper.classList.add('ok'); msgEl.textContent = message || 'Looks good ✓'; }
+      else { wrapper.classList.add('err'); msgEl.textContent = message; }
+    };
+
+    const form = document.getElementById('bookingForm');
+    const firstName = document.getElementById('firstName');
+    const lastName  = document.getElementById('lastName');
+    const email     = document.getElementById('email');
+    const room      = document.getElementById('room');
+    const guests    = document.getElementById('guests');
+    const arrivalDate = document.getElementById('arrivalDate');
+    const arrivalTime = document.getElementById('arrivalTime');
+    const departDate  = document.getElementById('departDate');
+
+    firstName.addEventListener('input', () => {
+      const v = firstName.value.trim();
+      if(v.length < 3) return fieldState(firstName, false, 'Minimum 3 letters');
+      if(v.length > 15) return fieldState(firstName, false, 'Maximum 15 letters');
+      if(!isLettersOnly(v)) return fieldState(firstName, false, 'Only letters allowed');
+      fieldState(firstName, true);
+    });
+
+    lastName.addEventListener('input', () => {
+      const v = lastName.value.trim();
+      if(v.length < 1) return fieldState(lastName, false, 'At least 1 letter');
+      if(v.length > 7) return fieldState(lastName, false, 'Maximum 7 letters');
+      if(!isLettersOnly(v)) return fieldState(lastName, false, 'Only letters allowed');
+      fieldState(lastName, true);
+    });
+
+    email.addEventListener('input', () => {
+      const v = email.value.trim();
+      if(v.length === 0) return fieldState(email, false, 'Email required');
+      if(!v.includes('@')) return fieldState(email, false, 'Email must contain @');
+      const basic = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if(!basic.test(v)) return fieldState(email, false, 'Enter valid email');
+      fieldState(email, true);
+    });
+
+    room.addEventListener('change', () => {
+      if(room.value === '') fieldState(room, false, 'Select a room');
+      else fieldState(room, true);
+    });
+
+    guests.addEventListener('input', () => {
+      const n = Number(guests.value);
+      if(!n) return fieldState(guests, false, 'Guests required');
+      if(n < 1) return fieldState(guests, false, 'At least 1 guest');
+      fieldState(guests, true);
+    });
+
+    arrivalDate.addEventListener('change', () => {
+      if(!arrivalDate.value) return fieldState(arrivalDate, false, 'Arrival required');
+      fieldState(arrivalDate, true);
+    });
+    arrivalTime.addEventListener('change', () => {
+      if(!arrivalTime.value) return fieldState(arrivalTime, false, 'Arrival time required');
+      fieldState(arrivalTime, true);
+    });
+    departDate.addEventListener('change', () => {
+      if(!departDate.value) return fieldState(departDate, false, 'Departure required');
+      if(arrivalDate.value && new Date(departDate.value) <= new Date(arrivalDate.value)) return fieldState(departDate, false, 'Departure must be after arrival');
+      fieldState(departDate, true);
+    });
+
+    const pickupRadios = document.querySelectorAll('input[name="pickup"]');
+    const pickupMsg = document.getElementById('pickupMsg');
+    pickupRadios.forEach(r => r.addEventListener('change', () => {
+      const any = [...pickupRadios].some(x => x.checked);
+      const wrapper = pickupMsg.closest('.field');
+      wrapper.classList.remove('ok','err');
+      if(any){ wrapper.classList.add('ok'); pickupMsg.textContent = 'Looks good ✓'; }
+      else { wrapper.classList.add('err'); pickupMsg.textContent = 'Select option'; }
+    }));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      firstName.dispatchEvent(new Event('input'));
+      lastName.dispatchEvent(new Event('input'));
+      email.dispatchEvent(new Event('input'));
+      room.dispatchEvent(new Event('change'));
+      guests.dispatchEvent(new Event('input'));
+      arrivalDate.dispatchEvent(new Event('change'));
+      arrivalTime.dispatchEvent(new Event('change'));
+      departDate.dispatchEvent(new Event('change'));
+      pickupRadios[0].dispatchEvent(new Event('change'));
+
+      if(document.querySelector('.field.err')){
+        alert('Please fix the highlighted fields');
+        return;
+      }
+
+      const data = {
+        firstName: firstName.value.trim(),
+        lastName: lastName.value.trim(),
+        email: email.value.trim(),
+        room: room.value,
+        guests: guests.value,
+        arrivalDate: arrivalDate.value,
+        arrivalTime: arrivalTime.value,
+        departDate: departDate.value,
+        pickup: [...pickupRadios].find(x => x.checked)?.value || '',
+        requests: document.getElementById('requests').value.trim(),
+        savedAt: new Date().toISOString()
+      };
+
+      const KEY = 'goldenKeyHotelBooking';
+      const current = JSON.parse(localStorage.getItem(KEY) || '[]');
+      current.push(data);
+      localStorage.setItem(KEY, JSON.stringify(current));
+
+      alert(' Booking saved to Local Storage.');
+      form.reset();
+      document.querySelectorAll('.field').forEach(f=>f.classList.remove('ok','err'));
+      document.querySelectorAll('.msg').forEach(m=>m.textContent='');
+    });
+
+   
+  </script>
+</body>
+</html>

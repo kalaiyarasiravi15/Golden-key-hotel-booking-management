@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Key Hotels | Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      height: 100vh;
+      background: url('hotel-bg.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      color: #fff;
+      width: 350px;
+    }
+    .login-container h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: gold;
+    }
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: gold;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .login-container button:hover {
+      background: orange;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Golden Key Hotels</h1>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Enter Email" required>
+      <input type="password" id="password" placeholder="Enter 4 digit Password" required>
+      <button type="submit">Login</button>
+      <p id="errorMsg" class="error"></p>
+    </form>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    loginForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Email validation: must contain @
+      if (!email.includes("@")) {
+        errorMsg.textContent = "Email must contain @ symbol.";
+        return;
+      }
+
+      // Password validation: must be exactly 4 digits
+      const passwordRegex = /^[0-9]{4}$/;
+      if (!passwordRegex.test(password)) {
+        errorMsg.textContent = "Password must be exactly 4 digits (0-9).";
+        return;
+      }
+
+      // Save login 
+      sessionStorage.setItem("loggedIn", "true");
+
+      
+      window.location.href = "hotel-booking.html";
+    });
+  </script>
+</body>
+</html>
